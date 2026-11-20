@@ -1,8 +1,8 @@
 ---
 title: "Claude Code 团队怎么验证 AI 写的代码"
-date: "2026-11-19 12:00:00 +0800"
+date: "2026-11-20 23:32:00 +0800"
 weight: 9
-tags: [Agent, 测试, Claude Code]
+tags: [Claude Code, AI工程化, 代码验证]
 menu:
   main:
     parent: "AI工程化"
@@ -12,7 +12,7 @@ menu:
 
 Anthropic 的 Claude Code 团队 2026 年 11 月 16 日在官方工程博客发了一篇文章，讲他们如何验证 AI 写的代码。
 
-![Claude 官方博客原文页面](/claude-verification-202611/src_claude_blog.png)
+![Claude 官方博客原文页面](/claude-code-verify/src_claude_blog.png)
 
 *Claude 工程博客原文页（claude.dev），2026-11-19 截取*
 
