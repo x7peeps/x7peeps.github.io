@@ -18,11 +18,21 @@ for section in 产品 关于 隐私政策; do
   rsync -a --delete "$src/" "$dest/$section/"
 done
 
-# 技能库数字（skills.x7peeps.com 的数据源，抓不到不影响构建）
+# 技能库数字（skills.x7peeps.com 的数据源）。抓不到不阻断构建，但必须说出来：
+# 静默兜底会让门户带着上一次那份 data/skills.json 出货，页面上看不出任何异常（门户 lane 卡点 K-7）。
 mkdir -p "$here/data"
-curl -s -m 25 -o "$here/data/skills.json" \
-  https://raw.githubusercontent.com/x7peeps/skills/main/data.json || true
-[ -s "$here/data/skills.json" ] || rm -f "$here/data/skills.json"
+skills_url=https://raw.githubusercontent.com/x7peeps/skills/main/data.json
+skills_tmp="$here/data/skills.json.tmp"
+if curl -sf -m 25 -o "$skills_tmp" "$skills_url"; then
+  mv "$skills_tmp" "$here/data/skills.json"
+else
+  rm -f "$skills_tmp"
+  echo "⚠️ 抓不到 ${skills_url}（curl 非 0 退出）：本轮沿用盘上已有的 portal/data/skills.json，技能数字可能是旧的" >&2
+fi
+if [ ! -s "$here/data/skills.json" ]; then
+  rm -f "$here/data/skills.json"
+  echo "⚠️ portal/data/skills.json 缺失或为空：首页技能数字将不显示（模板回退为 —）" >&2
+fi
 
 python3 "$here/scripts/snapshot.py"
 

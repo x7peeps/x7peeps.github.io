@@ -129,15 +129,24 @@ def main() -> int:
         if key:
             sections[key] = sections.get(key, 0) + 1
 
-    # 技能库与提示词样本册的真实数字取自各自数据文件（抓不到就退化为 None，模板里不显示）
-    skills_total = live_total = None
-    try:
-        data = json.loads((ROOT / "portal" / "data" / "skills.json").read_text(encoding="utf-8"))
-        meta = data.get("meta", {})
-        skills_total = meta.get("totalSkills")
-        live_total = meta.get("liveCount")
-    except Exception:
-        pass
+    # 技能库与提示词样本册的真实数字取自各自数据文件。抓不到不再静默（卡点 K-7）：
+    # 向 stderr 打一行告警，并把**实际用的那份**的 mtime 写进 site.json 供页脚渲染。
+    skills_total = live_total = skills_as_of = None
+    skills_file = ROOT / "portal" / "data" / "skills.json"
+    if skills_file.exists():
+        try:
+            data = json.loads(skills_file.read_text(encoding="utf-8"))
+            meta = data.get("meta", {})
+            skills_total = meta.get("totalSkills")
+            live_total = meta.get("liveCount")
+            skills_as_of = datetime.fromtimestamp(
+                skills_file.stat().st_mtime, CST).strftime("%Y-%m-%d %H:%M")
+        except Exception as exc:
+            print(f"⚠️ portal/data/skills.json 解析失败（{type(exc).__name__}: {exc}）："
+                  "本轮技能数字不显示", file=sys.stderr)
+    else:
+        print("⚠️ portal/data/skills.json 不存在（构建期没抓到，盘上也没有旧件）："
+              "本轮技能数字不显示", file=sys.stderr)
 
     payload = {
         "articles": len(pages),
@@ -146,6 +155,7 @@ def main() -> int:
         "latestDate": dated[0]["date"] if dated else None,
         "skillsTotal": skills_total,
         "skillsLive": live_total,
+        "skillsAsOf": skills_as_of,
         "generatedAt": datetime.now(CST).strftime("%Y-%m-%d %H:%M"),
     }
 
@@ -154,6 +164,7 @@ def main() -> int:
     print(
         f"site.json 写好: 文章 {payload['articles']} 篇 / 分区 {len(sections)} 个 / "
         f"最近 {payload['latestDate']} / 技能 {skills_total}"
+        f"（所用 skills.json 快照时间 {skills_as_of or '未取到'}）"
     )
     return 0
 
