@@ -12,6 +12,7 @@ import test from "node:test";
 const FIRST_PARTY_PRODUCTS = new Set([
   "AInative",
   "OfflinePassbook",
+  "bot-world-plugin-cn",
   "dark-directory-hugo-theme",
   "澄片",
   "灵感工坊",
