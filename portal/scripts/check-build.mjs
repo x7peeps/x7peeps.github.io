@@ -28,8 +28,8 @@ for (const bad of ["{{", "}}", "undefined", "NaN", "<no value>"]) {
   if (home.includes(bad)) fail.push(`首页出现模板残留/空值: ${bad}`);
 }
 
-// 产品：首页 5 行 + /产品/ 页 5 个入口 + 详情页存在
-const productNames = ["澄片", "灵感工坊", "OfflinePassbook", "AInative", "Dark Directory Hugo Theme"];
+// 产品：首页 6 行 + /产品/ 页 6 个入口 + 详情页存在
+const productNames = ["澄片", "灵感工坊", "OfflinePassbook", "AInative", "Dark Directory Hugo Theme", "Bot World 中文版"];
 for (const n of productNames) {
   if (!home.includes(n)) fail.push(`首页缺产品: ${n}`);
 }
@@ -38,7 +38,7 @@ const productsIndex = read(path.join("产品", "index.html"));
 const cards = (productsIndex.match(/<li><a href=/g) || []).length;
 if (cards !== productNames.length) fail.push(`/产品/ 应有 ${productNames.length} 个入口，实际 ${cards}`);
 
-for (const dir of ["澄片", "灵感工坊", "OfflinePassbook", "AInative", "dark-directory-hugo-theme"]) {
+for (const dir of ["澄片", "灵感工坊", "OfflinePassbook", "AInative", "dark-directory-hugo-theme", "bot-world-plugin-cn"]) {
   const f = path.join(root, "产品", dir, "index.html");
   if (!fs.existsSync(f)) fail.push(`缺产品详情页: 产品/${dir}`);
 }
