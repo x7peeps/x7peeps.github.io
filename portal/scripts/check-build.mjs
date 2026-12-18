@@ -28,8 +28,8 @@ for (const bad of ["{{", "}}", "undefined", "NaN", "<no value>"]) {
   if (home.includes(bad)) fail.push(`首页出现模板残留/空值: ${bad}`);
 }
 
-// 产品：首页 6 行 + /产品/ 页 6 个入口 + 详情页存在
-const productNames = ["澄片", "灵感工坊", "OfflinePassbook", "AInative", "Dark Directory Hugo Theme", "Bot World 中文版"];
+// 产品：首页、产品索引入口以及详情页。
+const productNames = ["澄片", "灵感工坊", "OfflinePassbook", "AInative", "Dark Directory Hugo Theme", "Bot World 中文版", "一杯咖啡"];
 for (const n of productNames) {
   if (!home.includes(n)) fail.push(`首页缺产品: ${n}`);
 }
@@ -38,9 +38,29 @@ const productsIndex = read(path.join("产品", "index.html"));
 const cards = (productsIndex.match(/<li><a href=/g) || []).length;
 if (cards !== productNames.length) fail.push(`/产品/ 应有 ${productNames.length} 个入口，实际 ${cards}`);
 
-for (const dir of ["澄片", "灵感工坊", "OfflinePassbook", "AInative", "dark-directory-hugo-theme", "bot-world-plugin-cn"]) {
+for (const dir of ["澄片", "灵感工坊", "OfflinePassbook", "AInative", "dark-directory-hugo-theme", "bot-world-plugin-cn", "一杯咖啡"]) {
   const f = path.join(root, "产品", dir, "index.html");
   if (!fs.existsSync(f)) fail.push(`缺产品详情页: 产品/${dir}`);
+}
+
+// 应用策略源只可发布公钥可校验的数据；保留产品页导航与公开成品的契约。
+const coffee = read(path.join("产品", "一杯咖啡", "index.html"));
+const datadir = path.join(root, "coffee");
+const expectedCoffee = ["app-icon.webp", "strategy-v1.json"];
+const actualCoffee = fs.existsSync(datadir) ? fs.readdirSync(datadir).sort() : [];
+if (JSON.stringify(actualCoffee) !== JSON.stringify(expectedCoffee)) fail.push("咖啡产品公开资产不符合白名单");
+if (!coffee.includes("/coffee/strategy-v1.json")) fail.push("咖啡产品页缺少策略目录");
+if (!coffee.includes("598")) fail.push("咖啡产品页缺少研究窗口口径");
+if (actualCoffee.includes("strategy-v1.json")) {
+  const envelope = JSON.parse(read(path.join("coffee", "strategy-v1.json")));
+  if (envelope.schema !== 1 || Buffer.from(envelope.signature, "base64").length !== 64 ||
+      Object.keys(envelope).sort().join(",") !== "payload,schema,signature") fail.push("咖啡策略信封不完整");
+  const catalog = JSON.parse(Buffer.from(envelope.payload, "base64").toString("utf8"));
+  if (!Number.isInteger(catalog.version) || catalog.version < 2 ||
+      !Number.isInteger(catalog.sampleCount) || catalog.sampleCount < 1 ||
+      !Array.isArray(catalog.strategies) || !catalog.strategies.length ||
+      catalog.strategies.some(strategy => strategy.points?.length !== catalog.sampleCount))
+    fail.push("咖啡策略目录版本或逐期覆盖不符");
 }
 
 // 关于 / 隐私政策 / App Store 别名 / 404

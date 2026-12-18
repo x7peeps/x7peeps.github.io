@@ -39,4 +39,10 @@ python3 "$here/scripts/snapshot.py"
 # 先清空输出目录：hugo 不会删除上一次构建留下的文件，旧目录会被一起发到线上
 rm -rf "$repo/portal-public"
 hugo --source "$here" --destination "$repo/portal-public" --minify --baseURL "https://x7peeps.com/" "$@"
+
+# 策略目录只发布以下两个公开成品，不同步整棵 Hugo 静态目录。
+mkdir -p "$repo/portal-public/coffee"
+for public_file in app-icon.webp strategy-v1.json; do
+  install -m 0644 "$repo/hugo-src/static/coffee/$public_file" "$repo/portal-public/coffee/$public_file"
+done
 echo "构建完成: $repo/portal-public"
