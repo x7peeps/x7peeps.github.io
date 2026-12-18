@@ -40,9 +40,14 @@ python3 "$here/scripts/snapshot.py"
 rm -rf "$repo/portal-public"
 hugo --source "$here" --destination "$repo/portal-public" --minify --baseURL "https://x7peeps.com/" "$@"
 
-# 策略目录只发布以下两个公开成品，不同步整棵 Hugo 静态目录。
+# 只发布严格列出的咖啡公开成品，不同步整棵 Hugo 静态目录。
 mkdir -p "$repo/portal-public/coffee"
 for public_file in app-icon.webp strategy-v1.json; do
   install -m 0644 "$repo/hugo-src/static/coffee/$public_file" "$repo/portal-public/coffee/$public_file"
+done
+# 两个支持页面与博客共用同一份源，门户只精确同步各自的 index.html。
+for public_page in support privacy; do
+  mkdir -p "$repo/portal-public/coffee/$public_page"
+  install -m 0644 "$repo/hugo-src/static/coffee/$public_page/index.html" "$repo/portal-public/coffee/$public_page/index.html"
 done
 echo "构建完成: $repo/portal-public"
