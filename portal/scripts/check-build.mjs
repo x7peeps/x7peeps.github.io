@@ -46,9 +46,15 @@ for (const dir of ["澄片", "灵感工坊", "OfflinePassbook", "AInative", "dar
 // 应用策略源只可发布公钥可校验的数据；保留产品页导航与公开成品的契约。
 const coffee = read(path.join("产品", "一杯咖啡", "index.html"));
 const datadir = path.join(root, "coffee");
-const expectedCoffee = ["app-icon.webp", "strategy-v1.json"];
+const expectedCoffee = ["app-icon.webp", "privacy", "strategy-v1.json", "support"];
 const actualCoffee = fs.existsSync(datadir) ? fs.readdirSync(datadir).sort() : [];
 if (JSON.stringify(actualCoffee) !== JSON.stringify(expectedCoffee)) fail.push("咖啡产品公开资产不符合白名单");
+for (const page of ["privacy", "support"]) {
+  const folder = path.join(datadir, page);
+  const children = fs.existsSync(folder) && fs.statSync(folder).isDirectory() ? fs.readdirSync(folder) : [];
+  if (JSON.stringify(children) !== '["index.html"]') fail.push(`咖啡公开页不符合单一静态文件白名单: ${page}`);
+  if (!coffee.includes(`/coffee/${page}/`)) fail.push(`咖啡产品页缺少公开链接: ${page}`);
+}
 if (!coffee.includes("/coffee/strategy-v1.json")) fail.push("咖啡产品页缺少策略目录");
 if (!coffee.includes("598")) fail.push("咖啡产品页缺少研究窗口口径");
 if (actualCoffee.includes("strategy-v1.json")) {

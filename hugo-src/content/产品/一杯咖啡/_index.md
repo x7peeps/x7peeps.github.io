@@ -42,3 +42,7 @@ tone = "soon"
 [查看公开的签名策略资料（JSON）](/coffee/strategy-v1.json)
 
 **分发状态：** 目前为开发版，尚未在 App Store 上架。此页不提供安装或购买。
+
+## 支持与隐私
+
+[常见问题和软件支持](/coffee/support/) · [一杯咖啡隐私政策](/coffee/privacy/)
