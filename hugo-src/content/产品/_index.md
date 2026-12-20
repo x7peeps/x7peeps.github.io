@@ -12,6 +12,17 @@ date = "2026-06-01 22:36:25 +0800"
 <div class="x7-promo-strip">
   <div>
     <span class="x7-promo-kicker">iOS App · Preparing for launch</span>
+    <h2>一杯咖啡</h2>
+    <p>本机优先的双色球与大乐透号码生成器。左右切换玩法，点击出球机生成，结果从按钮上方逐步累积。</p>
+    <div class="x7-promo-actions">
+      <a class="x7-promo-button x7-promo-button-primary" href="/产品/一杯咖啡/">查看产品详情</a>
+    </div>
+  </div>
+</div>
+
+<div class="x7-promo-strip">
+  <div>
+    <span class="x7-promo-kicker">iOS App · Preparing for launch</span>
     <h2>澄片</h2>
     <p>一款本地优先的 RAW 摄影编辑器。从导入、选片和无损调色，到预设、批量同步与导出，把专业摄影工作流收进 iPhone 与 iPad。</p>
     <div class="x7-promo-actions">

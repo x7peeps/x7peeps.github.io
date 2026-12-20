@@ -18,6 +18,14 @@ tone = "soon"
   </div>
 </div>
 
+### 最新界面预览
+
+<div style="display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; margin: 28px 0 34px;">
+  <img src="https://raw.githubusercontent.com/x7peeps/x7peeps-images/main/static/images/products/一杯咖啡/01_idle-tech.png" alt="一杯咖啡科技待机出球机界面" style="max-width: 260px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
+  <img src="https://raw.githubusercontent.com/x7peeps/x7peeps-images/main/static/images/products/一杯咖啡/02_result-tech.png" alt="一杯咖啡双色球生成结果界面" style="max-width: 260px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
+  <img src="https://raw.githubusercontent.com/x7peeps/x7peeps-images/main/static/images/products/一杯咖啡/03_dlt.png" alt="一杯咖啡大乐透界面" style="max-width: 260px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
+</div>
+
 ## 开奖、票夹和策略
 
 - **开奖档案**：按期核对官方结果。连接异常时保留上次已核数据；缺少开奖或奖金资料时显示待核，不按零元处理。

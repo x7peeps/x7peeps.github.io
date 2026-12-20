@@ -15,8 +15,8 @@ const FIRST_PARTY_PRODUCTS = new Set([
   "bot-world-plugin-cn",
   "dark-directory-hugo-theme",
   "澄片",
-  "一杯咖啡",
   "灵感工坊",
+  "一杯咖啡",
 ]);
 
 const productRoot = new URL("../hugo-src/content/产品/", import.meta.url);
