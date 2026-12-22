@@ -18,12 +18,12 @@ tone = "soon"
   </div>
 </div>
 
-### 界面风格预览（含开发版示例）
+### 2.2.0 正式版界面截图（构建 28）
 
 <div style="display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; margin: 24px 0 28px;">
-  <img src="https://raw.githubusercontent.com/x7peeps/x7peeps-images/main/static/images/products/一杯咖啡/01_idle-tech.png" alt="一杯咖啡科技待机出球机界面风格" style="max-width: 240px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
-  <img src="https://raw.githubusercontent.com/x7peeps/x7peeps-images/main/static/images/products/一杯咖啡/02_result-tech.png" alt="一杯咖啡双色球生成结果界面风格" style="max-width: 240px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
-  <img src="https://raw.githubusercontent.com/x7peeps/x7peeps-images/main/static/images/products/一杯咖啡/03_dlt.png" alt="一杯咖啡界面风格预览" style="max-width: 240px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
+  <img src="/coffee/screens/coffee-b28-01.jpg" alt="一杯咖啡 2.2.0（构建 28）iPhone 首页：本机生成实验号码" style="max-width: 240px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
+  <img src="/coffee/screens/coffee-b28-02.jpg" alt="一杯咖啡 2.2.0（构建 28）iPhone 首页：开奖结果与历史记录" style="max-width: 240px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
+  <img src="/coffee/screens/coffee-b28-03.jpg" alt="一杯咖啡 2.2.0（构建 28）iPad 界面" style="max-width: 240px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
 </div>
 
 ## 2.2.0 合规正式版包含什么
