@@ -2,10 +2,10 @@
 title = "Bot World 中文版"
 type = "product"
 date = "2026-12-17T02:00:00+08:00"
-lastmod = "2026-12-22T15:40:00+08:00"
-description = "Orca 虚拟办公室插件中文版 1.3.0——工作 bot 的工位显示器随状态亮起/待机/故障提示，工作员工敲键盘或握鼠标；状态改为贴合角色身体轮廓的描边；多人休息、避障走位与桌后遮挡；主人工位坐下/抽烟/喝酒/玩手机，邀空闲同事双人街机或开会；按本地往来频次面谈、确认后发送；全员/安全通报在自动化看板前朝室内围半圈集合；拖放同事到设施会起身抱物、放下并互动。全部本地运行，零外部网络调用。"
+lastmod = "2026-12-22T19:45:00+08:00"
+description = "Orca 虚拟办公室插件中文版 1.3.1——同步支持简体中文、English、한국어（界面/菜单/提示/无障碍文案随语言切换）；工作 bot 的工位显示器随状态亮起/待机/故障提示，工作员工敲键盘或握鼠标；状态改为贴合角色身体轮廓的描边；多人休息、避障走位与桌后遮挡；主人工位坐下/抽烟/喝酒/玩手机，邀空闲同事双人街机或开会；按本地往来频次面谈、确认后发送；全员/安全通报在自动化看板前朝室内围半圈集合；拖放同事到设施会起身抱物、放下并互动。全部本地运行，零外部网络调用。"
 weight = 25
-summary = "Orca 虚拟办公室插件中文版 1.3.0：工位显示器状态 + 键鼠手部动画、身体轮廓描边替代脚底光圈、多人休息/避障遮挡、主人工位活动与双人街机/开会、面谈确认发送、自动化看板半圈全员集合、拖放持物与彩蛋互动；零外部网络。"
+summary = "Orca 虚拟办公室插件中文版 1.3.1：三语同步（zh-CN/en/ko）+ 工位显示器状态 + 键鼠手部动画、身体轮廓描边替代脚底光圈、多人休息/避障遮挡、主人工位活动与双人街机/开会、面谈确认发送、自动化看板半圈全员集合、拖放持物与彩蛋互动；零外部网络。"
 status = "已上架"
 tone = "live"
 
@@ -13,7 +13,14 @@ tone = "live"
 
 <img src="https://raw.githubusercontent.com/x7peeps/bot-world-plugin-cn/main/assets/showcase/petal-cluster-day.jpg" alt="Bot World 花瓣群桌 1.3.0 白天场景：工位显示器状态、桌面收藏与助手在工位间活动" loading="eager" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--x7-line, rgba(255,255,255,.08));">
 
-Bot World 中文版是一个 **Orca 社区插件**，把你的 Orca bots 和实时子工作者变成一个生动的等距办公室。基于 [ddochi-nyang/bot-world-plugin](https://github.com/ddochi-nyang/bot-world-plugin) 中文本地化，保留原 MIT 许可证。Orca 官方目录里的 `Bot World`（`ddochi-nyang.bot-world` 1.1.0）是上游原版，不会自动更新到中文版 1.3.0；中文版在 Orca 社区插件目录（本仓库 `x7peeps/bot-world-plugin-cn`，版本标签 v1.3.0）自动收录。
+Bot World 中文版是一个 **Orca 社区插件**，把你的 Orca bots 和实时子工作者变成一个生动的等距办公室。基于 [ddochi-nyang/bot-world-plugin](https://github.com/ddochi-nyang/bot-world-plugin) 中文本地化，保留原 MIT 许可证。Orca 官方目录里的 `Bot World`（`ddochi-nyang.bot-world` 1.1.0）是上游原版，不会自动更新到中文版 1.3.0；中文版在 Orca 社区插件目录（本仓库 `x7peeps/bot-world-plugin-cn`，最新版本 v1.3.1）自动收录。
+
+## 1.3.1 多语言同步（zh-CN / en / ko）
+
+- 主人活动菜单、偶遇对白、设施名称、发送确认、提示与无障碍文案全部随语言切换；按 `L` 或语言按钮在简体中文 / English / 한국어 间循环，默认 `zh-CN`，可选 `auto` 跟随 Orca。
+- 同一个版本包内含三语；README、CHANGELOG、1.3.1 发布说明与 i18n 审计文档同步更新。
+- 以后每个新功能/新版本必须三语同时交付（文案、文档、回归检查一起），不再中文做完后补。
+- 1.3.1 发布说明：[docs/releases/1.3.1.md](https://github.com/x7peeps/bot-world-plugin-cn/blob/main/docs/releases/1.3.1.md) · 多语言审计：[docs/i18n-audit-1.3.1.md](https://github.com/x7peeps/bot-world-plugin-cn/blob/main/docs/i18n-audit-1.3.1.md)
 
 <div style="display:flex;gap:12px;flex-wrap:wrap;margin:16px 0">
   <img src="https://raw.githubusercontent.com/x7peeps/bot-world-plugin-cn/main/assets/showcase/petal-cluster-night-rain.jpg" alt="Bot World 花瓣群桌 1.3.0 夜雨场景：蓝窗与桌灯、咖啡台、沙发局部暖光" loading="lazy" decoding="async" style="flex:1 1 300px;border-radius:12px;border:1px solid var(--x7-line, rgba(255,255,255,.08));">
@@ -57,14 +64,14 @@ orca plugin install x7peeps/bot-world-plugin-cn
 orca plugin update x7peeps.bot-world-cn
 ```
 
-更新后确认版本为 **1.3.0**。本插件为社区目录收录（`https://www.onorca.dev/plugins/x7peeps/bot-world-plugin-cn`）；本地开发请使用独立 worktree，不要把开发版与已装版同时装成两个同名面板。
+更新后确认版本为 **1.3.1**。本插件为社区目录收录（`https://www.onorca.dev/plugins/x7peeps/bot-world-plugin-cn`）；本地开发请使用独立 worktree，不要把开发版与已装版同时装成两个同名面板。
 
 ## 开源与更新说明
 
 - 中文版仓库：[x7peeps/bot-world-plugin-cn](https://github.com/x7peeps/bot-world-plugin-cn)（v1.3.0）
 - 更新日志：[CHANGELOG.md](https://github.com/x7peeps/bot-world-plugin-cn/blob/main/CHANGELOG.md)
 - 1.3.0 发布说明：[docs/releases/1.3.0.md](https://github.com/x7peeps/bot-world-plugin-cn/blob/main/docs/releases/1.3.0.md)
-- GitHub Releases：[v1.3.0](https://github.com/x7peeps/bot-world-plugin-cn/releases/tag/v1.3.0)
+- GitHub Releases：[v1.3.1](https://github.com/x7peeps/bot-world-plugin-cn/releases/tag/v1.3.1) · [v1.3.0](https://github.com/x7peeps/bot-world-plugin-cn/releases/tag/v1.3.0)
 - 上游原仓：[ddochi-nyang/bot-world-plugin](https://github.com/ddochi-nyang/bot-world-plugin)
 - 中文本地化 PR：[ddochi-nyang/bot-world-plugin#3](https://github.com/ddochi-nyang/bot-world-plugin/pull/3)
 - 许可证：[MIT](https://github.com/x7peeps/bot-world-plugin-cn/blob/main/LICENSE)
