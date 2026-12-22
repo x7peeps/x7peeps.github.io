@@ -2,54 +2,48 @@
 title = "一杯咖啡"
 type = "product"
 date = "2026-12-18T00:00:00+08:00"
-lastmod = "2026-12-18T00:00:00+08:00"
+lastmod = "2026-12-22T20:25:00+08:00"
 weight = 4
-summary = "本机优先的双色球开奖、票夹与策略实验室。记录和复算无需登录，不提供购彩。"
-status = "开发版"
+summary = "iOS 2.2.0 合规正式版：本机随机号码实验与本地记录，不预测、不售票、不投注、不兑奖、无支付；不联网、无账号。开发版功能（开奖、策略回测、AI）另列，不随 2.2.0 上架。"
+status = "待上架"
 tone = "soon"
 +++
 
 <div class="x7-promo-strip" style="display:flex;align-items:center;flex-wrap:wrap;gap:1.4rem">
   <img src="/coffee/app-icon.webp" alt="一杯咖啡的折角票夹图标" width="104" height="104" decoding="async" style="display:block;border-radius:24px;flex:0 0 auto;margin:0">
   <div style="flex:1 1 14rem;min-width:0">
-    <span class="x7-promo-kicker">iOS · 开发版</span>
-    <h2 style="margin:.4rem 0">把开奖和自己的记录，分开看。</h2>
-    <p>核对公开开奖、管理本机票夹、在同样的历史窗口里复算策略。无需登录。不提供购票、代买或支付。</p>
+    <span class="x7-promo-kicker">iOS · 2.2.0 合规正式版（待上架）</span>
+    <h2 style="margin:.4rem 0">把号码留在本机，不预测、不售票。</h2>
+    <p>《一杯咖啡》2.2.0（构建 28）是面向 App Store 的合规正式版：在设备上随机生成实验号码、保存本机记录、按需对照；不登录、不上传、不自动联网、无追踪、无广告、无内购、无购买彩票/投注/代购/兑奖或支付。号码仅供娱乐，不预测开奖结果，不承诺提高中奖概率。</p>
   </div>
 </div>
 
-### 最新界面预览
+### 界面风格预览（含开发版示例）
 
-<div style="display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; margin: 28px 0 34px;">
-  <img src="https://raw.githubusercontent.com/x7peeps/x7peeps-images/main/static/images/products/一杯咖啡/01_idle-tech.png" alt="一杯咖啡科技待机出球机界面" style="max-width: 260px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
-  <img src="https://raw.githubusercontent.com/x7peeps/x7peeps-images/main/static/images/products/一杯咖啡/02_result-tech.png" alt="一杯咖啡双色球生成结果界面" style="max-width: 260px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
-  <img src="https://raw.githubusercontent.com/x7peeps/x7peeps-images/main/static/images/products/一杯咖啡/03_dlt.png" alt="一杯咖啡大乐透界面" style="max-width: 260px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
+<div style="display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; margin: 24px 0 28px;">
+  <img src="https://raw.githubusercontent.com/x7peeps/x7peeps-images/main/static/images/products/一杯咖啡/01_idle-tech.png" alt="一杯咖啡科技待机出球机界面风格" style="max-width: 240px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
+  <img src="https://raw.githubusercontent.com/x7peeps/x7peeps-images/main/static/images/products/一杯咖啡/02_result-tech.png" alt="一杯咖啡双色球生成结果界面风格" style="max-width: 240px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
+  <img src="https://raw.githubusercontent.com/x7peeps/x7peeps-images/main/static/images/products/一杯咖啡/03_dlt.png" alt="一杯咖啡界面风格预览" style="max-width: 240px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
 </div>
 
-## 开奖、票夹和策略
+## 2.2.0 合规正式版包含什么
 
-- **开奖档案**：按期核对官方结果。连接异常时保留上次已核数据；缺少开奖或奖金资料时显示待核，不按零元处理。
-- **本机票夹**：拍照或从相册选票，由设备识别，核对后再保存。实票和模拟记录分别统计；提醒仅面向已确认的实票，后台更新频率由 iOS 决定。
-- **策略工坊**：手动配置规则，或在支持的设备上用端侧 AI 起草，确认后在本机复算。可以分享摘要卡和策略码，不会附带个人票号、照片或历史记录。没有社区。
+- **本机随机实验号码**：每次 1 / 10 / 20 组，可继续追加；首页常驻提示「号码仅供娱乐，不预测开奖结果。」。
+- **本机记录**：生成/确认的号码保存在设备上；不登录、不云同步、不上传。
+- **本地核对与票面处理**：拍照或从相册选票由设备本地识别，保存前逐项确认；开奖结果可临时输入当前页面对照，关闭即丢弃，不写入历史档案。
+- **不包含**：开奖同步/历史开奖库下载、策略工坊、收益排名、社区分享、AI 选号/策略、在线反馈、打赏/内购、兑奖、购票、投注、代购或任何支付。
 
-## 同窗回测
+**分发状态：** 2.2.0（28）构建已上传并绑定 App Store Connect，目前在合规确认与提审推进中；尚未在 App Store 上架。正式链接将在审核通过/上架后公布；此页不提供安装或购买。《一杯咖啡》不是彩票发行、销售或官方服务，不代表任何彩票机构。
 
-内置对比覆盖 **2023001–2026145，共 598 期**。每种策略每期模拟一注 ¥2、不加倍，总投入 ¥1,196；常规奖与含当期已核实福运奖分开结算，奖金按税前口径。从同一批历史数据得出的成绩，不能预测下一期。
+## 开发版 / 研究功能（不在 2.2.0 上架包内）
 
-| 含已核实福运奖 · 示例 | 有奖期数 | 三等奖及以上 | 模拟净额 |
-| :--- | ---: | ---: | ---: |
-| 贝叶斯频率收缩 v1.5 | 48 / 598 | 0 期 | −¥731 |
-| 固定均匀对照 | 42 / 598 | 0 期 | −¥946 |
+以下能力仅存在于开发版/研究轨道，**不随 2.2.0 合规正式版提交或提供**，仅作开发进展说明：
 
-这些是内置策略的历史模拟结果，不是实际兑奖记录。尚未证明这些方法能比随机更准。
+- **开奖档案（开发版）**：按期核对公开结果；连接异常时保留上次已核数据；缺少资料时显示待核。该能力不在 2.2.0 正式包。
+- **策略工坊与同窗回测（开发版）**：研究性配置与历史模拟；唯一公开说明是「尚未证明任何方法能比随机更准」，不是实际兑奖记录，也不构成预测或投注建议。
+- **端侧 AI 选号/策略（开发版）**：仅开发版研究；不进入 2.2.0 正式包。
 
-## 官方策略资料
-
-在 App 的「策略 → 检查策略更新」可核对新的已签名资料。公开文件只有策略说明、回测汇总和曲线数据，不含应用源码、个人记录或签名私钥。App 验签通过、版本较新才更新；设备不执行下载内容。新增算法需要更新 App，既有策略资料不必每次随 App 重发。
-
-[查看公开的签名策略资料（JSON）](/coffee/strategy-v1.json)
-
-**分发状态：** 目前为开发版，尚未在 App Store 上架。此页不提供安装或购买。
+开发版策略资料（研究用）：[查看公开的签名策略资料（JSON）](/coffee/strategy-v1.json)。
 
 ## 支持与隐私
 
